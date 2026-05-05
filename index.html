@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Camera & Location Permission</title>
+</head>
+<body>
+  <h2>Allow Camera and Location</h2>
+  <button onclick="getData()">Allow Access</button>
+
+  <script>
+    async function getData() {
+      // Camera permission
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        alert("Camera access granted");
+      } catch (e) {
+        alert("Camera denied");
+      }
+
+      // Location permission
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          alert(
+            "Latitude: " + pos.coords.latitude +
+            "\nLongitude: " + pos.coords.longitude
+          );
+        },
+        () => {
+          alert("Location denied");
+        }
+      );
+    }
+  </script>
+</body>
+</html>
